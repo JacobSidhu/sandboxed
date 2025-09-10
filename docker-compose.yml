@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  fileapi:
+    build: .
+    container_name: node-file-api
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - PORT=${PORT:-3000}
+      - STORAGE_DIR=/data/storage
+      - API_KEY=${API_KEY:-change-me}
+    volumes:
+      - ./storage:/data/storage
+    restart: unless-stopped
